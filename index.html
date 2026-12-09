@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d3d2d">
 <title>Dibank</title>
 <meta name="claude:search" content="Dibank: controle de despesas de cartão de crédito compartilhado com outras pessoas. Cadastre cartões, pessoas com telefone e despesas parceladas ou fixas mensais; o app controla as parcelas, monta a cobrança do mês para enviar pelo WhatsApp e deixa dar baixa quando cada um paga. Abre num painel com os cartões desenhados, a sobra do mês e o que falta receber de cada pessoa.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -303,7 +303,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   if(a==='pay')setPago(S.compras[id],+b.dataset.i,b.checked);
   else if(a==='go')setView(b.dataset.v);
   else if(a==='vercart'){$('#fCart').value=id;$('#fPes').value='';$('#fSit').value='';render();setView('mes')}
-  else if(a==='sent'){const p=S.pessoas[b.dataset.p];setTimeout(()=>put('pessoas',{...p,env:{...(p.env||{}),[cur]:Date.now()}}),300)}
+  else if(a==='sent'){if(window.Capacitor){e.preventDefault();location.href=b.href}const p=S.pessoas[b.dataset.p];setTimeout(()=>put('pessoas',{...p,env:{...(p.env||{}),[cur]:Date.now()}}),300)}
   else if(a==='payall'){const l=itens(cur).filter(x=>x.c.pessoa===b.dataset.p&&!x.ok);l.forEach(x=>setPago(S.compras[x.c.id],x.i,true));toast(`Baixa dada em ${l.length} ${l.length>1?'despesas':'despesa'} de ${pNome(b.dataset.p)}`,()=>l.forEach(x=>setPago(S.compras[x.c.id],x.i,false)))}
   else if(a==='copy'){try{await navigator.clipboard.writeText(mensagem(b.dataset.p));toast('Mensagem copiada. É só colar no WhatsApp.')}catch(err){toast('Não deu para copiar neste aparelho.')}}
   else if(a==='edit'){const c=S.compras[id],f=$('#fc');f.cid.value=c.id;f.desc.value=c.desc;f.tipo.value=isFixa(c)?'fixa':c.n>1?'parc':'vista';f.valor.value=(c.total/100).toFixed(2).replace('.',',');f.modo.value='total';f.n.value=Math.max(2,c.n);f.cartao.value=c.cartao;f.pessoa.value=c.pessoa;f.mes1.value=c.mes1;f.fim.value=c.ate?addM(c.ate,-1):'';$('#fcT').textContent='Editar despesa';$('#fcX').hidden=false;$('#fcMsg').textContent='Mudar o início ou as parcelas zera as baixas desta despesa.';tipoUI();prev();setView('compras')}

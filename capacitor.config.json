@@ -1,0 +1,6 @@
+{
+  "appId": "com.diegoapexall.dibank",
+  "appName": "Dibank",
+  "webDir": "www",
+  "android": { "backgroundColor": "#0d3d2d" }
+}
