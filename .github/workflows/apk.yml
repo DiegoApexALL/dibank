@@ -1,4 +1,4 @@
-name: APK Android
+name: APK Android (Dibank)
 
 on:
   push:
