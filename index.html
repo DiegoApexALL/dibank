@@ -333,7 +333,7 @@ $('#fLogin').addEventListener('submit',async e=>{e.preventDefault();const f=e.ta
   const{error}=await sb.auth.signInWithPassword({email:f.email.value.trim(),password:f.senha.value});$('#lMsg').textContent=error?(/confirm/i.test(error.message)?'Confirme seu e-mail pelo link que enviamos e tente de novo.':'E-mail ou senha incorretos.'):''});
 $('#criar').onclick=async()=>{const f=$('#fLogin');if(!f.reportValidity())return;$('#lMsg').textContent='Criando conta…';
   const{data,error}=await sb.auth.signUp({email:f.email.value.trim(),password:f.senha.value,options:{emailRedirectTo:location.origin+location.pathname}});
-  $('#lMsg').textContent=error?'Não deu: '+error.message:data.session?'':'Conta criada! Abra o e-mail de confirmação que enviamos e depois entre aqui.'};
+  $('#lMsg').textContent=error?'Não deu: '+error.message:data.session?'':'Conta criada! Clique no link do e-mail de confirmação (se abrir uma página com erro, tudo bem: a conta já fica confirmada) e depois volte aqui e entre.'};
 if(!window.supabase){status('Não consegui carregar o Supabase. Verifique a internet e recarregue a página.')}
 else{sb=window.supabase.createClient(SB_URL,SB_KEY);
   sb.auth.onAuthStateChange((ev,ses)=>{setTimeout(()=>ses?.user?entrar(ses.user):saiu(),0)});
